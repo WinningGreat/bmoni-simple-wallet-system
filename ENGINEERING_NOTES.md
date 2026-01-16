@@ -69,7 +69,7 @@ I can imagine a number of things, the ones coming to my mind right now would be
    Calculating balances using `SUM()` over a rapidly growing ledger table would become increasingly expensive. Cached balance snapshots, with a lastSnapshottedTransactionId could work.
 
 3. **Lock contention**  
-   As concurrency increases, more transactions would block while waiting on wallet locks, leading to higher latency and reduced throughput. Queuing or event-driven processing would help resolve that, instead of responding to requests immediately, we take it in qeueue it, process it and then we can expose some other endpoints for transaction status.
+   As concurrency increases, more transactions would block while waiting on wallet locks, leading to higher latency and reduced throughput. Queuing or event-driven processing would help resolve that, instead of responding to requests immediately, we take it in qeueue it, process it, fire out appropriate events and then we can expose some other endpoints for transaction status querying.
 
 4. **Idempotency key growth**  
    The idempotency table would grow indefinitely without aggressive cleanup. A scheduled background job to purge expired keys would be required or better still offsetting it to redis where you have ttl setups that automatically clears it self
