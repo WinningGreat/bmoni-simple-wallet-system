@@ -28,7 +28,7 @@ export class TransactionService {
     private readonly dataSource: DataSource,
     private readonly ledgerService: LedgerService,
     private readonly walletService: WalletService,
-  ) {}
+  ) { }
 
   async fundWallet(fundDto: FundWalletDto): Promise<TransactionResponse> {
     const existingEntry =
@@ -75,13 +75,12 @@ export class TransactionService {
       const wallets = [senderWallet, receiverWallet].sort((a, b) =>
         a.id.localeCompare(b.id),
       );
-      await Promise.all(
-        wallets.map((w) =>
-          manager.query(`SELECT * FROM wallets WHERE id = $1 FOR UPDATE`, [
-            w.id,
-          ]),
-        ),
-      );
+
+      for (const wallet of wallets) {
+        await manager.query(`SELECT * FROM wallets WHERE id = $1 FOR UPDATE`, [
+          wallet.id,
+        ]);
+      }
 
       const balanceResult: BalanceResult[] = await manager.query(
         `SELECT SUM(CASE WHEN direction = 'credit' THEN amount ELSE -amount END) as balance
